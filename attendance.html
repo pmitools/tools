@@ -4,14 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 <title>PMI Attendance</title>
-<!-- PDF & ZIP Libraries -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-<!-- SheetJS for Excel parsing -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-/* ===== PREMIUM THEME - MATERIAL DESIGN INSPIRED ===== */
 :root {
 --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 60%, #f093fb 100%);
 --surface: #ffffff;
@@ -536,7 +535,7 @@ border-radius: 10px;
 </header>
 <div class="footer-credit">MADE BY BHAVESH PAWAR</div>
 <main class="content">
-<!-- DASHBOARD -->
+
 <section id="screen-dashboard" class="screen active">
 <div class="sliding-text-container"><div class="sliding-text">PRAVIN MORE INSTITUTE</div></div>
 <div class="dashboard">
@@ -554,8 +553,6 @@ border-radius: 10px;
 </div>
 </div>
 </section>
-
-<!-- ADD MENU -->
 <section id="screen-add-menu" class="screen">
 <div class="list">
 <div class="list-item add-school" id="btnAddSchool" role="button" tabindex="0"><div class="list-icon">🏫</div><div class="list-details"><h4>School</h4><p>Create a new school</p></div></div>
@@ -564,8 +561,6 @@ border-radius: 10px;
 <div class="list-item student-list" id="btnStudentList" role="button" tabindex="0"><div class="list-icon">📋</div><div class="list-details"><h4>Student List</h4><p>View & manage students</p></div></div>
 </div>
 </section>
-
-<!-- ADD SCHOOL -->
 <section id="screen-add-school" class="screen">
 <form id="formSchool" class="form">
 <div class="field"><label>School Name <span class="req">*</span></label><input type="text" id="inputSchool" placeholder="" required autocomplete="organization"></div>
@@ -573,7 +568,7 @@ border-radius: 10px;
 </form>
 </section>
 
-<!-- ADD GRADE -->
+
 <section id="screen-add-grade" class="screen">
 <form id="formGrade" class="form">
 <div class="field"><label>Select School <span class="req">*</span></label><select id="selectGradeSchool" required><option value="">Choose...</option></select></div>
@@ -582,14 +577,14 @@ border-radius: 10px;
 </form>
 </section>
 
-<!-- ADD STUDENT -->
+
 <section id="screen-add-student" class="screen">
 <form id="formStudent" class="form">
 <div class="field"><label>School <span class="req">*</span></label><select id="selectStudentSchool" required><option value="">Choose...</option></select></div>
 <div class="field"><label>Grade <span class="req">*</span></label><select id="selectStudentGrade" required disabled><option value="">Select school first</option></select></div>
 <div class="field"><label>Student Name <span class="req">*</span></label><input type="text" id="inputStudent" placeholder="Full name" required autocomplete="name"></div>
 
-<!-- Excel Upload Section -->
+
 <div class="excel-upload-section" id="excelUploadSection">
   <button type="button" class="excel-upload-btn" id="btnUploadExcel">📊 Upload Excel</button>
   <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv">
@@ -600,7 +595,7 @@ border-radius: 10px;
   </div>
 </div>
 
-<!-- Auto-enroll indicator -->
+
 <div class="auto-enroll-indicator hidden" id="autoEnrollIndicator">
   ⚡ Auto-enroll mode: Next student will load automatically
 </div>
@@ -619,7 +614,7 @@ border-radius: 10px;
 </form>
 </section>
 
-<!-- STUDENT LIST -->
+
 <section id="screen-student-list" class="screen">
 <p class="text-muted mb-4 font-medium">Filter students</p>
 <div class="form">
@@ -630,7 +625,7 @@ border-radius: 10px;
 <div id="noStudents" class="list-empty hidden"><span class="list-empty-icon">👤</span><h4>No students found</h4><p class="text-sm">Select school and grade to view students</p></div>
 </section>
 
-<!-- STUDENT DETAIL -->
+
 <section id="screen-student-detail" class="screen">
 <div class="student-detail-card">
 <div class="student-avatar" id="detailAvatar">A</div>
@@ -644,7 +639,7 @@ border-radius: 10px;
 </div>
 </section>
 
-<!-- REPORTS SCREEN -->
+
 <section id="screen-reports" class="screen">
   <p class="text-muted mb-4 font-medium">Generate Attendance Reports</p>
   <div class="form">
@@ -672,13 +667,15 @@ border-radius: 10px;
         <option value="Geography">Geography</option>
         <option value="History">History</option>
         <option value="French">French</option>
+		<option value="Commerce">Commerce</option>
+		<option value="Economics">Economics</option>
+		
       </select>
     </div>
   </div>
   <div class="form-actions mt-4">
     <button type="button" class="btn btn-primary" id="btnGenerateReport">🔍 Generate Report</button>
   </div>
-  
   
   <div id="reportResults" class="mt-4 hidden">
   <div class="student-detail-card" style="text-align:center;">
@@ -693,14 +690,13 @@ border-radius: 10px;
   <div id="noReportData" class="list-empty hidden"><span class="list-empty-icon">📭</span><h4>No attendance data found</h4><p class="text-sm">Mark some attendance first to see reports</p></div>
 </section>
 
-<!-- SELECT SCHOOL -->
 <section id="screen-select-school" class="screen">
 <p class="text-muted mb-4 font-medium">Select a school</p>
 <div id="schoolList" class="list"></div>
 <div id="noSchools" class="list-empty hidden"><span class="list-empty-icon">🏫</span><h4>No schools yet</h4><p class="text-sm">Add your first school to get started</p><button class="btn btn-primary" id="addSchoolFromEmpty">Add School</button></div>
 </section>
 
-<!-- SELECT GRADE -->
+
 <section id="screen-select-grade" class="screen">
 <p class="text-muted mb-2">For:</p><p class="font-semibold mb-4" id="selectedSchool" style="font-size: 1.1rem;"></p>
 <p class="text-muted mb-4 font-medium">Select a grade</p>
@@ -708,7 +704,7 @@ border-radius: 10px;
 <div id="noGrades" class="list-empty hidden"><span class="list-empty-icon">📚</span><h4>No grades in this school</h4><p class="text-sm">Add grades to start marking attendance</p><button class="btn btn-primary" id="addGradeFromEmpty">Add Grade</button></div>
 </section>
 
-<!-- SELECT SUBJECT -->
+
 <section id="screen-select-subject" class="screen">
 <p class="text-muted mb-2">For:</p><p class="font-semibold mb-1" id="selectedSchoolSub" style="font-size: 1.1rem;"></p>
 <p class="font-medium mb-4" id="selectedGradeSub" style="color: var(--primary);"></p>
@@ -717,7 +713,7 @@ border-radius: 10px;
 <div class="form-actions mt-4"><button type="button" class="btn btn-secondary" id="backToGrade">Back</button><button type="button" class="btn btn-primary" id="startAttendanceWithSubject">Start Attendance</button></div>
 </section>
 
-<!-- ATTENDANCE -->
+
 <section id="screen-attendance" class="screen">
 <div class="progress"><div class="progress-text"><span id="currentNum">1</span> of <span id="totalNum">0</span></div><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div></div>
 <div class="attendance-card">
@@ -728,7 +724,7 @@ border-radius: 10px;
 </div>
 </section>
 
-<!-- COMPLETE -->
+
 <section id="screen-complete" class="screen">
 <div class="complete-header"><div class="complete-icon">✓</div><h2 class="complete-title">Session Complete</h2><p class="complete-subtitle" id="completeSummary">All students marked</p></div>
 <div class="whatsapp"><h3>📱 Share Report</h3><div class="whatsapp-preview" id="waPreview"></div><a href="#" id="waLink" class="whatsapp-btn" target="_blank" rel="noopener">Open WhatsApp</a></div>
@@ -736,12 +732,11 @@ border-radius: 10px;
 </section>
 </main>
 
-<!-- Confirm Delete Dialog -->
 <div id="confirmDialog" class="dialog-overlay hidden">
 <div class="dialog"><h3>⚠️ Delete?</h3><p id="confirmMessage">Are you sure you want to delete this?</p><div class="dialog-actions"><button class="btn btn-secondary" id="confirmCancel">Cancel</button><button class="btn btn-danger" id="confirmDelete">Delete</button></div></div>
 </div>
 
-<!-- Password Dialog for Bulk Delete -->
+
 <div id="passwordDialog" class="dialog-overlay hidden">
 <div class="dialog">
   <h3>🔐 Confirm Delete</h3>
@@ -754,13 +749,13 @@ border-radius: 10px;
 </div>
 </div>
 
-<!-- Firebase SDK - DUAL APP SETUP -->
+
 <script type="module">
-// Import Firebase SDKs
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import { getFirestore, collection, doc, getDoc, setDoc, getDocs, query, where, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
-// ✅ SHARED DB CONFIG (student master data)
+
 const sharedConfig = {
   apiKey: "AIzaSyAE1yC1o5zXGYJGKeQwD6KSkfXW2d3O4lY",
   authDomain: "student-35c40.firebaseapp.com",
@@ -770,7 +765,6 @@ const sharedConfig = {
   appId: "1:660670414770:web:ca04b3567ba3d53a97eeab"
 };
 
-// ✅ ATTENDANCE DB CONFIG (attendance records only)
 const attendanceConfig = {
   apiKey: "AIzaSyCD9OsuMsCipDIxne_x3t41UW-waZD3LFQ",
   authDomain: "pmiattendance-4841a.firebaseapp.com",
@@ -780,30 +774,31 @@ const attendanceConfig = {
   appId: "1:424810497641:web:2daacbac6ccce231a1c4f8"
 };
 
-// Initialize both Firebase apps
 const sharedApp = initializeApp(sharedConfig, 'shared');
 const attendanceApp = initializeApp(attendanceConfig, 'attendance');
 
-// Get Firestore instances
-const dbShared = getFirestore(sharedApp);      // For schools/grades/students/subjects
-const dbAttendance = getFirestore(attendanceApp); // For attendanceLogs/subjectStats
+const dbShared = getFirestore(sharedApp);   
+const dbAttendance = getFirestore(attendanceApp); 
 
-const AVAILABLE_SUBJECTS = ['Maths','Biology','Physics','Chemistry','Language','Literature','Geography','History','French'];
+const AVAILABLE_SUBJECTS = [
+  'Maths','Biology','Physics','Chemistry','Language','Literature',
+  'Geography','History','French','Economics','Commerce'
+];
 
-// Subject shortcut mapping (case-insensitive)
 const SUBJECT_SHORTCUTS = {
   'p': 'Physics',
-  'c': 'Chemistry',
+  'c': 'Chemistry', 
   'm': 'Maths',
   'b': 'Biology',
   'g': 'Geography',
   'h': 'History',
   'e1': 'Language',
   'e2': 'Literature',
-  'f': 'French'
+  'f': 'French',
+  'com': 'Commerce'
+  'eco': 'Economics'
 };
 
-// ===== XSS Protection Helper =====
 function escapeHtml(str) {
   if (typeof str !== 'string') return str;
   const div = document.createElement('div');
@@ -811,7 +806,22 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-// ===== Excel Upload & Auto-Enroll Queue =====
+async function withRetry(fn, maxRetries = 2, delay = 500) {
+  let lastError;
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      lastError = error;
+      console.warn(`Retry ${i+1}/${maxRetries} failed:`, error.message);
+      if (i < maxRetries - 1) {
+        await new Promise(resolve => setTimeout(resolve, delay * (i + 1)));
+      }
+    }
+  }
+  throw lastError;
+}
+
 const ExcelQueue = {
   data: [],
   currentIndex: 0,
@@ -820,42 +830,25 @@ const ExcelQueue = {
   
   parseShortcuts(shortcutStr) {
     if(!shortcutStr) return [];
-    const cleaned = shortcutStr.toString().toLowerCase().replace(/\s+/g, '');
+    const cleaned = shortcutStr.toString().toLowerCase().trim();
     const subjects = new Set();
     
-    // Try comma-separated first
     if(cleaned.includes(',')) {
-      const parts = cleaned.split(',').map(s => s.trim());
+      const parts = cleaned.split(',').map(s => s.trim()).filter(s => s);
       parts.forEach(part => {
-        if(SUBJECT_SHORTCUTS[part]) subjects.add(SUBJECT_SHORTCUTS[part]);
-      });
-    } else {
-      // Parse concatenated shortcuts (handle e1/e2 specially)
-      let i = 0;
-      while(i < cleaned.length) {
-        // Check for 2-char shortcuts first (e1, e2)
-        if(i + 1 < cleaned.length) {
-          const twoChar = cleaned.slice(i, i+2);
-          if(SUBJECT_SHORTCUTS[twoChar]) {
-            subjects.add(SUBJECT_SHORTCUTS[twoChar]);
-            i += 2;
-            continue;
+        if(SUBJECT_SHORTCUTS[part]) {
+          const subject = SUBJECT_SHORTCUTS[part];
+          if(AVAILABLE_SUBJECTS.includes(subject)) {
+            subjects.add(subject);
           }
         }
-        // Check single char
-        const oneChar = cleaned[i];
-        if(SUBJECT_SHORTCUTS[oneChar]) {
-          subjects.add(SUBJECT_SHORTCUTS[oneChar]);
-        }
-        i++;
-      }
+      });
     }
-    return Array.from(subjects).filter(s => AVAILABLE_SUBJECTS.includes(s));
+    return Array.from(subjects);
   },
   
   load(file, school, grade) {
     return new Promise((resolve, reject) => {
-      // ✅ Check XLSX library availability
       if (typeof window.XLSX === 'undefined') {
         reject(new Error('Excel library not loaded. Please check your internet connection.'));
         return;
@@ -869,7 +862,6 @@ const ExcelQueue = {
           const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
           const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
           
-          // Find Name and Subject columns (case-insensitive)
           const headers = jsonData[0]?.map(h => String(h).toLowerCase().trim()) || [];
           const nameIdx = headers.findIndex(h => h === 'name' || h === 'student name');
           const subjectIdx = headers.findIndex(h => h === 'subject' || h === 'subjects');
@@ -911,13 +903,8 @@ const ExcelQueue = {
     return this.data[this.currentIndex++];
   },
   
-  hasNext() {
-    return this.currentIndex < this.data.length;
-  },
-  
-  remaining() {
-    return this.data.length - this.currentIndex;
-  },
+  hasNext() { return this.currentIndex < this.data.length; },
+  remaining() { return this.data.length - this.currentIndex; },
   
   clear() {
     this.data = [];
@@ -927,41 +914,142 @@ const ExcelQueue = {
   }
 };
 
-// ===== Cache System =====
 const Cache = {
   prefix: 'attendflow_cache_', ttl: 1000*60*2,
   key(type, params){ 
-  // Sort keys to ensure consistent cache keys regardless of object property order
-  const paramStr = params 
-    ? JSON.stringify(params, Object.keys(params).sort()) 
-    : 'empty';
-  return this.prefix + type + '_' + paramStr.replace(/[^a-zA-Z0-9]/g, '_'); 
-},
-  get(type,params){ try{const k=this.key(type,params),c=localStorage.getItem(k);if(!c)return null;const{data,timestamp}=JSON.parse(c);if(Date.now()-timestamp>this.ttl){localStorage.removeItem(k);return null;}return data;}catch{return null;}},
-  set(type,params,data){try{localStorage.setItem(this.key(type,params),JSON.stringify({data,timestamp:Date.now()}));}catch(e){console.warn('Cache save failed:',e);}},
-  invalidate(type,params){const k=this.key(type,params);localStorage.removeItem(k);if(type==='students'){localStorage.removeItem(this.key('gradeList',{school:params?.school}));localStorage.removeItem(this.key('schoolList',{}));}},
-  clearAll(){Object.keys(localStorage).forEach(k=>{if(k.startsWith(this.prefix))localStorage.removeItem(k);});}
+    const paramStr = params ? JSON.stringify(params, Object.keys(params).sort()) : 'empty';
+    return this.prefix + type + '_' + paramStr.replace(/[^a-zA-Z0-9]/g, '_'); 
+  },
+  get(type,params){ 
+    try{
+      const k=this.key(type,params),c=localStorage.getItem(k);
+      if(!c)return null;
+      const{data,timestamp}=JSON.parse(c);
+      if(Date.now()-timestamp>this.ttl){localStorage.removeItem(k);return null;}
+      return data;
+    }catch{return null;}
+  },
+  set(type,params,data){
+    try{
+      const payload = JSON.stringify({data,timestamp:Date.now()});
+      if(payload.length < 500000) localStorage.setItem(this.key(type,params), payload);
+    }catch(e){console.warn('Cache save failed:',e);}
+  },
+  invalidate(type,params){
+    const k=this.key(type,params);localStorage.removeItem(k);
+    if(type==='students'){
+      localStorage.removeItem(this.key('gradeList',{school:params?.school}));
+      localStorage.removeItem(this.key('schoolList',{}));
+    }
+  },
+  clearAll(){
+    Object.keys(localStorage).forEach(k=>{if(k.startsWith(this.prefix))localStorage.removeItem(k);});
+  }
 };
 
 const Store = {
   today(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-},
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  },
   fmt(d){if(!d)return'';const[y,m,dd]=d.split('-');return`${dd}/${m}/${y}`;},
   
-  // ✅ MASTER DATA METHODS → Use dbShared
-  async getSchools(){const c=Cache.get('schoolList',{});if(c)return c;try{const q=query(collection(dbShared,'schools')),s=await getDocs(q),r=s.docs.map(d=>({id:d.id,...d.data()}));Cache.set('schoolList',{},r);return r;}catch(e){console.error('Get schools error:',e);return Cache.get('schoolList',{})||[];}},
-  async addSchool(name){const n=name.trim();if(n.length<2)return{ok:false,err:'Name too short'};try{const ref=doc(dbShared,'schools',n);if((await getDoc(ref)).exists())return{ok:false,err:'Already exists'};await setDoc(ref,{name:n,created:new Date().toISOString()});Cache.invalidate('schoolList',{});return{ok:true};}catch(e){console.error('Add school error:',e);return{ok:false,err:'Save failed: '+e.message};}},
-  async deleteSchool(schoolName){try{showLoading(true);const gRef=collection(dbShared,'schools',schoolName,'grades'),gSnap=await getDocs(gRef);for(const gd of gSnap.docs){const sRef=collection(dbShared,'schools',schoolName,'grades',gd.id,'students'),sSnap=await getDocs(sRef);await Promise.all(sSnap.docs.map(d=>deleteDoc(d.ref)));await deleteDoc(gd.ref);}await deleteDoc(doc(dbShared,'schools',schoolName));Cache.invalidate('schoolList',{});Cache.invalidate('gradeList',{school:schoolName});Cache.clearAll();return{ok:true};}catch(e){console.error('Delete school error:',e);return{ok:false,err:e.message};}finally{showLoading(false);}},
-  async getGrades(schoolName){const c=Cache.get('gradeList',{school:schoolName});if(c)return c;try{const q=query(collection(dbShared,'schools',schoolName,'grades')),s=await getDocs(q),r=s.docs.map(d=>({id:d.id,...d.data()}));Cache.set('gradeList',{school:schoolName},r);return r;}catch(e){console.error('Get grades error:',e);return Cache.get('gradeList',{school:schoolName})||[];}},
-  async addGrade(schoolName,gradeName){const g=gradeName.trim();if(!g)return{ok:false,err:'Grade required'};try{const ref=doc(dbShared,'schools',schoolName,'grades',g);if((await getDoc(ref)).exists())return{ok:false,err:'Grade exists'};await setDoc(ref,{name:g,school:schoolName,created:new Date().toISOString()});Cache.invalidate('gradeList',{school:schoolName});Cache.invalidate('schoolList',{});return{ok:true};}catch(e){console.error('Add grade error:',e);return{ok:false,err:'Save failed: '+e.message};}},
-  async getStudents(schoolName,gradeName){const c=Cache.get('students',{school:schoolName,grade:gradeName});if(c)return c;try{const q=query(collection(dbShared,'schools',schoolName,'grades',gradeName,'students')),s=await getDocs(q),r=s.docs.map(d=>({id:d.id,...d.data()}));Cache.set('students',{school:schoolName,grade:gradeName},r);return r;}catch(e){console.error('Get students error:',e);return Cache.get('students',{school:schoolName,grade:gradeName})||[];}},
-  async addStudent(schoolName,gradeName,name,subjects){const n=name.trim();if(n.length<2)return{ok:false,err:'Name too short'};if(!subjects||subjects.length===0)return{ok:false,err:'Select at least one subject'};try{const sRef=collection(dbShared,'schools',schoolName,'grades',gradeName,'students'),q=query(sRef,where('name','==',n)),snap=await getDocs(q);if(!snap.empty)return{ok:false,err:'Already enrolled'};const newRef=doc(sRef);await setDoc(newRef,{name:n,subjects:subjects,added:new Date().toISOString()});Cache.invalidate('students',{school:schoolName,grade:gradeName});Cache.invalidate('gradeList',{school:schoolName});Cache.invalidate('schoolList',{});return{ok:true,id:newRef.id};}catch(e){console.error('Add student error:',e);return{ok:false,err:'Save failed: '+e.message};}},
+  async getSchools(){
+    const c=Cache.get('schoolList',{});
+    if(c)return c;
+    try{
+      const result = await withRetry(async () => {
+        const q=query(collection(dbShared,'schools'));
+        const s=await getDocs(q);
+        return s.docs.map(d=>({id:d.id,...d.data()}));
+      });
+      Cache.set('schoolList',{},result);
+      return result;
+    }catch(e){console.error('Get schools error:',e);return Cache.get('schoolList',{})||[];}
+  },
+  
+  async addSchool(name){
+    const n=name.trim();
+    if(n.length<2)return{ok:false,err:'Name too short'};
+    try{
+      const ref=doc(dbShared,'schools',n);
+      if((await getDoc(ref)).exists())return{ok:false,err:'Already exists'};
+      await setDoc(ref,{name:n,created:new Date().toISOString()});
+      Cache.invalidate('schoolList',{});
+      return{ok:true};
+    }catch(e){console.error('Add school error:',e);return{ok:false,err:'Save failed: '+e.message};}
+  },
+  
+  async deleteSchool(schoolName){
+    try{
+      showLoading(true);
+      const gRef=collection(dbShared,'schools',schoolName,'grades'),gSnap=await getDocs(gRef);
+      for(const gd of gSnap.docs){
+        const sRef=collection(dbShared,'schools',schoolName,'grades',gd.id,'students'),sSnap=await getDocs(sRef);
+        await Promise.all(sSnap.docs.map(d=>deleteDoc(d.ref)));
+        await deleteDoc(gd.ref);
+      }
+      await deleteDoc(doc(dbShared,'schools',schoolName));
+      Cache.invalidate('schoolList',{});
+      Cache.invalidate('gradeList',{school:schoolName});
+      Cache.clearAll();
+      return{ok:true};
+    }catch(e){console.error('Delete school error:',e);return{ok:false,err:e.message};}
+    finally{showLoading(false);}
+  },
+  
+  async getGrades(schoolName){
+    const c=Cache.get('gradeList',{school:schoolName});
+    if(c)return c;
+    try{
+      const q=query(collection(dbShared,'schools',schoolName,'grades')),s=await getDocs(q),r=s.docs.map(d=>({id:d.id,...d.data()}));
+      Cache.set('gradeList',{school:schoolName},r);
+      return r;
+    }catch(e){console.error('Get grades error:',e);return Cache.get('gradeList',{school:schoolName})||[];}
+  },
+  
+  async addGrade(schoolName,gradeName){
+    const g=gradeName.trim();
+    if(!g)return{ok:false,err:'Grade required'};
+    try{
+      const ref=doc(dbShared,'schools',schoolName,'grades',g);
+      if((await getDoc(ref)).exists())return{ok:false,err:'Grade exists'};
+      await setDoc(ref,{name:g,school:schoolName,created:new Date().toISOString()});
+      Cache.invalidate('gradeList',{school:schoolName});
+      Cache.invalidate('schoolList',{});
+      return{ok:true};
+    }catch(e){console.error('Add grade error:',e);return{ok:false,err:'Save failed: '+e.message};}
+  },
+  
+  async getStudents(schoolName,gradeName){
+    const c=Cache.get('students',{school:schoolName,grade:gradeName});
+    if(c)return c;
+    try{
+      const q=query(collection(dbShared,'schools',schoolName,'grades',gradeName,'students')),s=await getDocs(q),r=s.docs.map(d=>({id:d.id,...d.data()}));
+      Cache.set('students',{school:schoolName,grade:gradeName},r);
+      return r;
+    }catch(e){console.error('Get students error:',e);return Cache.get('students',{school:schoolName,grade:gradeName})||[];}
+  },
+  
+  async addStudent(schoolName,gradeName,name,subjects){
+    const n=name.trim();
+    if(n.length<2)return{ok:false,err:'Name too short'};
+    if(!subjects||subjects.length===0)return{ok:false,err:'Select at least one subject'};
+    try{
+      const sRef=collection(dbShared,'schools',schoolName,'grades',gradeName,'students'),q=query(sRef,where('name','==',n)),snap=await getDocs(q);
+      if(!snap.empty)return{ok:false,err:'Already enrolled'};
+      const newRef=doc(sRef);
+      await setDoc(newRef,{name:n,subjects:subjects,added:new Date().toISOString()});
+      Cache.invalidate('students',{school:schoolName,grade:gradeName});
+      Cache.invalidate('gradeList',{school:schoolName});
+      Cache.invalidate('schoolList',{});
+      return{ok:true,id:newRef.id};
+    }catch(e){console.error('Add student error:',e);return{ok:false,err:'Save failed: '+e.message};}
+  },
+  
   async updateStudent(schoolName,gradeName,studentId,name,subjects){
     if(!subjects||subjects.length===0) return {ok:false,err:'Select at least one subject'};
     try{
-      // Check if name changed and already exists
       if(name.trim().length < 2) return {ok:false,err:'Name too short'};
       const sRef=collection(dbShared,'schools',schoolName,'grades',gradeName,'students');
       const q=query(sRef,where('name','==',name.trim()));
@@ -980,9 +1068,17 @@ const Store = {
       return{ok:true};
     }catch(e){console.error('Update student error:',e);return{ok:false,err:'Save failed: '+e.message};}
   },
-  async deleteStudent(schoolName,gradeName,studentId){try{await deleteDoc(doc(dbShared,'schools',schoolName,'grades',gradeName,'students',studentId));Cache.invalidate('students',{school:schoolName,grade:gradeName});Cache.invalidate('gradeList',{school:schoolName});Cache.invalidate('schoolList',{});return{ok:true};}catch(e){console.error('Delete student error:',e);return{ok:false,err:e.message};}},
   
-  // ✅ ATTENDANCE METHODS → Use dbAttendance
+  async deleteStudent(schoolName,gradeName,studentId){
+    try{
+      await deleteDoc(doc(dbShared,'schools',schoolName,'grades',gradeName,'students',studentId));
+      Cache.invalidate('students',{school:schoolName,grade:gradeName});
+      Cache.invalidate('gradeList',{school:schoolName});
+      Cache.invalidate('schoolList',{});
+      return{ok:true};
+    }catch(e){console.error('Delete student error:',e);return{ok:false,err:e.message};}
+  },
+  
   async saveAttendanceRecord(school,grade,subject,student,status){
     try{
       const logId = `${Store.today()}_${subject.replace(/\s+/g,'_')}_${student.id}`;
@@ -996,7 +1092,6 @@ const Store = {
         timestamp: new Date().toISOString()
       });
       
-      // Update subjectStats for reports
       const statsRef = doc(dbAttendance, 'schools', school, 'grades', grade, 'students', student.id, 'subjectStats', subject);
       const snap = await getDoc(statsRef);
       
@@ -1050,10 +1145,10 @@ const Store = {
     if(password !== 'PMI') return {ok:false, err:'Invalid password'};
     try{
       showLoading(true);
-      const schools = await Store.getSchools(); // from shared DB
+      const schools = await Store.getSchools();
       let totalDeleted = 0;
       for(const school of schools){
-        const grades = await Store.getGrades(school.name); // from shared DB
+        const grades = await Store.getGrades(school.name);
         for(const grade of grades){
           const logsRef = collection(dbAttendance, 'schools', school.name, 'grades', grade.name, 'attendanceLogs');
           const logsSnap = await getDocs(logsRef);
@@ -1061,7 +1156,7 @@ const Store = {
           logsSnap.docs.forEach(docRef => batch.delete(docRef.ref));
           await batch.commit();
           totalDeleted += logsSnap.size;
-          const students = await Store.getStudents(school.name, grade.name); // from shared DB
+          const students = await Store.getStudents(school.name, grade.name);
           for(const student of students){
             const statsRef = collection(dbAttendance, 'schools', school.name, 'grades', grade.name, 'students', student.id, 'subjectStats');
             const statsSnap = await getDocs(statsRef);
@@ -1073,12 +1168,8 @@ const Store = {
       }
       Cache.clearAll();
       return {ok:true, count:totalDeleted};
-    }catch(e){
-      console.error('Delete all attendance error:',e);
-      return{ok:false,err:e.message};
-    }finally{
-      showLoading(false);
-    }
+    }catch(e){console.error('Delete all attendance error:',e);return{ok:false,err:e.message};}
+    finally{showLoading(false);}
   },
   
   async getGradeReport(school,grade,subjectFilter=null){
@@ -1113,11 +1204,10 @@ const Store = {
   
   async _getSingleGradeReport(school, grade, subjectFilter = null) {
     try {
-      const students = await Store.getStudents(school, grade); // from shared DB
+      const students = await Store.getStudents(school, grade);
       const report = [];
       
       for (const student of students) {
-        // Get subjectStats for this student from attendance DB
         const statsSnap = await getDocs(
           collection(dbAttendance, 'schools', school, 'grades', grade, 'students', student.id, 'subjectStats')
         );
@@ -1125,11 +1215,9 @@ const Store = {
         const subjects = subjectFilter ? [subjectFilter] : (student.subjects || []);
         
         for (const subj of subjects) {
-          // Find matching stat doc
           const statDoc = statsSnap.docs.find(d => d.id === subj);
           const stats = statDoc ? statDoc.data() : { totalLectures: 0, presentCount: 0 };
           
-          // Include if has data OR if filtering by subject (show zero records too)
           if (stats.totalLectures > 0 || (subjectFilter && subjectFilter === subj)) {
             report.push({
               studentName: student.name,
@@ -1152,7 +1240,6 @@ const Store = {
   }
 };
 
-// ===== State Object =====
 const State = {
   screen: 'dashboard',
   session: { school:null, grade:null, subject:null, students:[], idx:0, results:[] },
@@ -1164,7 +1251,6 @@ const State = {
   autoEnrollMode: false
 };
 
-// ===== CROSS-TAB CACHE SYNC =====
 window.addEventListener('storage', (e) => {
   if (e.key && (e.key.startsWith('attendflow_cache_') || e.key.startsWith('pmimarks_cache_'))) {
     Cache.clearAll();
@@ -1204,20 +1290,15 @@ function show(id){
 
 function toast(message, type='success'){
   const container = document.getElementById('toastContainer');
-  if(!container) {
-    console.warn('Toast container not found:', message);
-    return;
-  }
+  if(!container) { console.warn('Toast container not found:', message); return; }
   
   const t = document.createElement('div');
   t.className = 'toast ' + type;
   const icon = type==='success' ? '✓' : type==='error' ? '✕' : '⚠';
   t.innerHTML = '<span class="toast-icon">'+escapeHtml(icon)+'</span><span class="toast-message">'+escapeHtml(message)+'</span>';
   
-  // Add to container
   container.appendChild(t);
   
-  // Remove after animation completes (with fallback timeout)
   let removed = false;
   const removeToast = () => {
     if (removed) return;
@@ -1226,23 +1307,12 @@ function toast(message, type='success'){
       t.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
       t.style.opacity = '0';
       t.style.transform = 'translateX(100px)';
-      setTimeout(() => {
-        if (t.parentNode) t.parentNode.removeChild(t);
-      }, 200);
+      setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 200);
     }
   };
   
-  // Listen for CSS animation end (primary method)
-  t.addEventListener('animationend', (e) => {
-    if (e.animationName === 'fadeOutToast') {
-      removeToast();
-    }
-  }, {once: true});
-  
-  // Fallback timeout if animation doesn't fire (3.2s = 2.7s delay + 0.3s anim + buffer)
-  setTimeout(() => {
-    if (!removed) removeToast();
-  }, 3200);
+  t.addEventListener('animationend', (e) => { if (e.animationName === 'fadeOutToast') removeToast(); }, {once: true});
+  setTimeout(() => { if (!removed) removeToast(); }, 3200);
 }
 
 function confirmDialog(message, onConfirm, onCancel){
@@ -1256,39 +1326,23 @@ function confirmDialog(message, onConfirm, onCancel){
   msgEl.textContent = message;
   dialog.classList.remove('hidden');
   
-  // Define handlers
-  const handleConfirm = () => {
-    cleanup();
-    if(onConfirm) onConfirm();
-  };
-  const handleCancel = () => {
-    cleanup();
-    if(onCancel) onCancel();
-  };
-  
-  // Cleanup function to remove listeners
-  const cleanup = () => {
-    btnDelete.removeEventListener('click', handleConfirm);
-    btnCancel.removeEventListener('click', handleCancel);
-    dialog.removeEventListener('click', handleDialogClick);
-    document.removeEventListener('keydown', handleEscape);
+  const closeDialog = (callback) => {
+    dialog.classList.add('hidden');
+    btnDelete.onclick = null;
+    btnCancel.onclick = null;
+    dialog.onclick = null;
+    document.onkeydown = null;
+    if(callback) callback();
   };
   
-  // Close on overlay click
-  const handleDialogClick = (e) => {
-    if(e.target === dialog) handleCancel();
-  };
+  btnDelete.onclick = () => closeDialog(onConfirm);
+  btnCancel.onclick = () => closeDialog(onCancel);
+  dialog.onclick = (e) => { if(e.target === dialog) closeDialog(onCancel); };
   
-  // Close on Escape key
   const handleEscape = (e) => {
-    if(e.key === 'Escape') handleCancel();
+    if(e.key === 'Escape') { e.preventDefault(); closeDialog(onCancel); }
   };
-  
-  // Attach listeners
-  btnDelete.addEventListener('click', handleConfirm);
-  btnCancel.addEventListener('click', handleCancel);
-  dialog.addEventListener('click', handleDialogClick);
-  document.addEventListener('keydown', handleEscape);
+  document.onkeydown = handleEscape;
 }
 
 async function renderSchoolSelects(includeAllOption=false){
@@ -1313,25 +1367,34 @@ async function renderSchoolList(){
   showLoading(true);const list=document.getElementById('schoolList'),empty=document.getElementById('noSchools');
   if(!list || !empty) { showLoading(false); return; }
   
-  try{const schools=await Store.getSchools();if(!schools.length){list.classList.add('hidden');empty.classList.remove('hidden');return;}
-  empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
-  for(const school of schools){const grades=await Store.getGrades(school.name);let totalStudents=0;for(const grade of grades){const students=await Store.getStudents(school.name,grade.name);totalStudents+=students.length;}
-  const item=document.createElement('div');item.className='list-item';item.dataset.school=school.name;
-  item.innerHTML='<div class="list-icon">'+escapeHtml(school.name[0]?.toUpperCase()||'?')+'</div><div class="list-details"><h4>'+escapeHtml(school.name)+'</h4><p>'+grades.length+' grades • '+totalStudents+' students</p></div><button class="btn-delete-school" data-school="'+escapeHtml(school.name)+'" aria-label="Delete '+escapeHtml(school.name)+'">🗑️</button>';
-  list.appendChild(item);}
-  
-  // ✅ Use event delegation for delete buttons
-  list.onclick = (e) => {
-    const btn = e.target.closest('.btn-delete-school');
-    if(btn){
-      e.stopPropagation();
-      const schoolName = btn.dataset.school;
-      confirmDialog('Delete "'+escapeHtml(schoolName)+'" and all its grades & students? This cannot be undone.',async()=>{
-        const result=await Store.deleteSchool(schoolName);
-        if(result.ok){toast('School deleted ✓');await renderSchoolList();if(State.screen==='select-school')await renderSchoolList();}else{toast(result.err||'Delete failed','error');}
-      });
+  try{
+    const schools=await Store.getSchools();
+    if(!schools.length){list.classList.add('hidden');empty.classList.remove('hidden');return;}
+    empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
+    
+    for(const school of schools){
+      const grades=await Store.getGrades(school.name);
+      let totalStudents=0;
+      for(const grade of grades){
+        const students=await Store.getStudents(school.name,grade.name);
+        totalStudents+=students.length;
+      }
+      const item=document.createElement('div');item.className='list-item';item.dataset.school=school.name;
+      item.innerHTML='<div class="list-icon">'+escapeHtml(school.name[0]?.toUpperCase()||'?')+'</div><div class="list-details"><h4>'+escapeHtml(school.name)+'</h4><p>'+grades.length+' grades • '+totalStudents+' students</p></div><button class="btn-delete-school" data-school="'+escapeHtml(school.name)+'" aria-label="Delete '+escapeHtml(school.name)+'">🗑️</button>';
+      list.appendChild(item);
     }
-  };
+    
+    list.onclick = (e) => {
+      const btn = e.target.closest('.btn-delete-school');
+      if(btn){
+        e.stopPropagation();
+        const schoolName = btn.dataset.school;
+        confirmDialog('Delete "'+escapeHtml(schoolName)+'" and all its grades & students? This cannot be undone.',async()=>{
+          const result=await Store.deleteSchool(schoolName);
+          if(result.ok){toast('School deleted ✓');await renderSchoolList();if(State.screen==='select-school')await renderSchoolList();}else{toast(result.err||'Delete failed','error');}
+        });
+      }
+    };
   }catch(e){toast('Failed to load schools','error');}finally{showLoading(false);}
 }
 
@@ -1341,18 +1404,35 @@ async function renderGradeList(school){
   if(!list || !empty || !selectedSchoolEl) { showLoading(false); return; }
   
   selectedSchoolEl.textContent=escapeHtml(school);
-  try{const grades=await Store.getGrades(school);if(!grades.length){list.classList.add('hidden');empty.classList.remove('hidden');return;}
-  empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
-  for(const grade of grades){const students=await Store.getStudents(school,grade.name);const item=document.createElement('div');item.className='list-item';item.dataset.grade=grade.name;
-  item.innerHTML='<div class="list-icon">'+escapeHtml(grade.name[0]?.toUpperCase()||'?')+'</div><div class="list-details"><h4>'+escapeHtml(grade.name)+'</h4><p>'+students.length+' students</p></div>';list.appendChild(item);}
+  try{
+    const grades=await Store.getGrades(school);
+    if(!grades.length){list.classList.add('hidden');empty.classList.remove('hidden');return;}
+    empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
+    for(const grade of grades){
+      const students=await Store.getStudents(school,grade.name);
+      const item=document.createElement('div');item.className='list-item';item.dataset.grade=grade.name;
+      item.innerHTML='<div class="list-icon">'+escapeHtml(grade.name[0]?.toUpperCase()||'?')+'</div><div class="list-details"><h4>'+escapeHtml(grade.name)+'</h4><p>'+students.length+' students</p></div>';
+      list.appendChild(item);
+    }
   }catch(e){toast('Failed to load grades','error');}finally{showLoading(false);}
 }
 
-function renderSubjectsCheckboxes(){const container=document.getElementById('subjectsContainer'); if(!container) return; container.innerHTML=AVAILABLE_SUBJECTS.map(subject=>'<div class="subject-checkbox"><input type="checkbox" id="subj_'+subject.replace(/\s+/g,'_')+'" value="'+escapeHtml(subject)+'"><label for="subj_'+subject.replace(/\s+/g,'_')+'">'+escapeHtml(subject)+'</label></div>').join('');}
-function getSelectedSubjects(){return Array.from(document.querySelectorAll('#subjectsContainer input[type="checkbox"]:checked')).map(cb=>cb.value);}
-function renderSubjectDropdown(){const select=document.getElementById('selectAttendanceSubject'); if(!select) return; select.innerHTML='<option value="">Select a subject...</option>'+AVAILABLE_SUBJECTS.map(subj=>'<option value="'+escapeHtml(subj)+'">'+escapeHtml(subj)+'</option>').join('');}
+function renderSubjectsCheckboxes(){
+  const container=document.getElementById('subjectsContainer'); 
+  if(!container) return; 
+  container.innerHTML=AVAILABLE_SUBJECTS.map(subject=>'<div class="subject-checkbox"><input type="checkbox" id="subj_'+subject.replace(/\s+/g,'_')+'" value="'+escapeHtml(subject)+'"><label for="subj_'+subject.replace(/\s+/g,'_')+'">'+escapeHtml(subject)+'</label></div>').join('');
+}
 
-// Quick subject selection handlers
+function getSelectedSubjects(){
+  return Array.from(document.querySelectorAll('#subjectsContainer input[type="checkbox"]:checked')).map(cb=>cb.value);
+}
+
+function renderSubjectDropdown(){
+  const select=document.getElementById('selectAttendanceSubject'); 
+  if(!select) return; 
+  select.innerHTML='<option value="">Select a subject...</option>'+AVAILABLE_SUBJECTS.map(subj=>'<option value="'+escapeHtml(subj)+'">'+escapeHtml(subj)+'</option>').join('');
+}
+
 function selectPCMBSubjects() {
   const pcmb = ['Maths', 'Biology', 'Physics', 'Chemistry'];
   document.querySelectorAll('#subjectsContainer input[type="checkbox"]').forEach(cb => {
@@ -1361,23 +1441,17 @@ function selectPCMBSubjects() {
 }
 
 function selectAllSubjects() {
-  document.querySelectorAll('#subjectsContainer input[type="checkbox"]').forEach(cb => {
-    cb.checked = true;
-  });
+  document.querySelectorAll('#subjectsContainer input[type="checkbox"]').forEach(cb => { cb.checked = true; });
 }
 
 function clearSubjects() {
-  document.querySelectorAll('#subjectsContainer input[type="checkbox"]').forEach(cb => {
-    cb.checked = false;
-  });
+  document.querySelectorAll('#subjectsContainer input[type="checkbox"]').forEach(cb => { cb.checked = false; });
 }
 
-// ===== Initialize Quick-Select Subject Buttons (Run Once) =====
 (function initSubjectQuickSelect() {
   const btnPCMB = document.getElementById('btnSelectPCMB');
   const btnAll = document.getElementById('btnSelectAll');
   const btnClear = document.getElementById('btnClearSubjects');
-  
   if (btnPCMB) btnPCMB.addEventListener('click', selectPCMBSubjects);
   if (btnAll) btnAll.addEventListener('click', selectAllSubjects);
   if (btnClear) btnClear.addEventListener('click', clearSubjects);
@@ -1406,116 +1480,122 @@ function renderCard(){
   }
 }
 
-function makeReport(){const{school,grade,subject,results}=State.session,today=Store.fmt(Store.today()),present=results.filter(r=>r.status==='present').map(r=>'• '+r.name),absent=results.filter(r=>r.status==='absent').map(r=>'• '+r.name),msg='Attendance Report\n\n'+escapeHtml(grade)+' '+escapeHtml(school)+'\n\nSubject: '+escapeHtml(subject)+'\n\nDate: '+today+'\n\nPresent ('+present.length+')\n  '+(present.join('\n')||'• None')+'\n\nAbsent ('+absent.length+')\n  '+(absent.join('\n')||'• None')+'\n\nTotal: '+results.length+' students';
-const waPreview = document.getElementById('waPreview');
-const waLink = document.getElementById('waLink');
-const completeSummary = document.getElementById('completeSummary');
-if(waPreview) waPreview.textContent=msg;
-if(waLink) waLink.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
-if(completeSummary) completeSummary.textContent=present.length+' present • '+absent.length+' absent • '+results.length+' total';}
-
-async function renderStudentListView(){const{school,grade}=State.studentList;const list=document.getElementById('studentListView'),empty=document.getElementById('noStudents');
-if(!list || !empty) return;
-
-if(!school||!grade){list.classList.add('hidden');empty.classList.remove('hidden');const p=empty.querySelector('p');if(p)p.textContent='Select school and grade to view students';document.getElementById('studentCount')?.remove();return;}
-showLoading(true);try{const students=await Store.getStudents(school,grade);
-
-// Update or create student count display
-let countEl = document.getElementById('studentCount');
-if(!countEl) {
-  countEl = document.createElement('p');
-  countEl.id = 'studentCount';
-  countEl.className = 'text-sm font-medium text-muted mb-2';
-  if(list.parentNode) list.parentNode.insertBefore(countEl, list);
+function makeReport(){
+  const{school,grade,subject,results}=State.session,
+        today=Store.fmt(Store.today()),
+        present=results.filter(r=>r.status==='present').map(r=>'• '+r.name),
+        absent=results.filter(r=>r.status==='absent').map(r=>'• '+r.name),
+        waMsg = `📊 Attendance Report\n\n🏫 ${escapeHtml(school)}\n📚 ${escapeHtml(grade)}\n📖 ${escapeHtml(subject)}\n📅 ${today}\n\n✅ Present (${present.length}):\n${present.join('\n')||'• None'}\n\n❌ Absent (${absent.length}):\n${absent.join('\n')||'• None'}\n\n👥 Total: ${results.length}`;
+  
+  const waPreview = document.getElementById('waPreview');
+  const waLink = document.getElementById('waLink');
+  const completeSummary = document.getElementById('completeSummary');
+  
+  if(waPreview) waPreview.textContent = waMsg;
+  if(waLink) waLink.href = 'https://api.whatsapp.com/send?text='+encodeURIComponent(waMsg);
+  if(completeSummary) completeSummary.textContent = `${present.length} present • ${absent.length} absent • ${results.length} total`;
+  
 }
 
-if(!students.length){
-  if(countEl) countEl.textContent = '0 students found';
-  list.classList.add('hidden');
-  empty.classList.remove('hidden');
-  const p=empty.querySelector('p');if(p)p.textContent='No students in this grade';return;}
+async function renderStudentListView(){
+  const{school,grade}=State.studentList;
+  const list=document.getElementById('studentListView'),empty=document.getElementById('noStudents');
+  if(!list || !empty) return;
 
-if(countEl) countEl.textContent = `${students.length} student${students.length !== 1 ? 's' : ''} found`;
-empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
-for(const student of students){const item=document.createElement('div');item.className='list-item';item.dataset.studentId=student.id;const initials=student.name.split(' ').map(n=>n.trim()[0]).filter(c=>c).slice(0,2).join('').toUpperCase()||'?';
-
-item.innerHTML = `
-  <div class="list-icon">${escapeHtml(initials)}</div>
-  <div class="list-details">
-    <h4>${escapeHtml(student.name)}</h4>
-    <p>${(student.subjects?.length||0)} subjects</p>
-  </div>
-  <button class="btn-edit-student-quick" data-student-id="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.name)}" aria-label="Edit ${escapeHtml(student.name)}">✏️</button>
-  <button class="btn-delete-student-quick" data-student-id="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.name)}" aria-label="Delete ${escapeHtml(student.name)}">🗑️</button>
-`;
-list.appendChild(item);}
-
-// ✅ Use event delegation for hover effects and button clicks
-list.onmouseenter = (e) => {
-  if(window.innerWidth > 480) {
-    const item = e.target.closest('.list-item');
-    if(item) {
-      item.querySelector('.btn-edit-student-quick')?.style.setProperty('opacity', '1', 'important');
-      item.querySelector('.btn-delete-student-quick')?.style.setProperty('opacity', '1', 'important');
-    }
-  }
-}, true;
-
-list.onmouseleave = (e) => {
-  if(window.innerWidth > 480) {
-    const item = e.target.closest('.list-item');
-    if(item) {
-      item.querySelector('.btn-edit-student-quick')?.style.setProperty('opacity', '0', 'important');
-      item.querySelector('.btn-delete-student-quick')?.style.setProperty('opacity', '0', 'important');
-    }
-  }
-}, true;
-
-list.onclick = (e) => {
-  const item = e.target.closest('.list-item');
-  if(item && !e.target.closest('.btn-delete-student-quick') && !e.target.closest('.btn-edit-student-quick')){
-    const studentId = item.dataset.studentId;
-    (async () => {
-      const students = await Store.getStudents(State.studentList.school, State.studentList.grade);
-      const student = students.find(s => s.id === studentId);
-      if(student){State.studentList.selectedStudent=student;renderStudentDetail(student);show('student-detail');}
-    })();
+  if(!school||!grade){
+    list.classList.add('hidden');empty.classList.remove('hidden');
+    const p=empty.querySelector('p');if(p)p.textContent='Select school and grade to view students';
+    document.getElementById('studentCount')?.remove();return;
   }
   
-  // Edit button handler
-  if(e.target.closest('.btn-edit-student-quick')){
-    e.stopPropagation();
-    const btn = e.target.closest('.btn-edit-student-quick');
-    const studentId = btn.dataset.studentId;
-    const studentName = btn.dataset.studentName;
-    editStudent(school, grade, studentId, studentName);
-  }
-  
-  // Delete button handler
-  if(e.target.closest('.btn-delete-student-quick')){
-    e.stopPropagation();
-    const btn = e.target.closest('.btn-delete-student-quick');
-    const studentId = btn.dataset.studentId;
-    const studentName = btn.dataset.studentName;
-    confirmDialog('Delete "'+escapeHtml(studentName)+'"? This cannot be undone.', async () => {
-      showLoading(true);
-      const result = await Store.deleteStudent(school, grade, studentId);
-      showLoading(false);
-      if(result.ok){
-        toast('Student deleted ✓');
-        await renderStudentListView();
-      } else {
-        toast(result.err || 'Delete failed', 'error');
+  showLoading(true);
+  try{
+    const students=await Store.getStudents(school,grade);
+    
+    let countEl = document.getElementById('studentCount');
+    if(!countEl) {
+      countEl = document.createElement('p');
+      countEl.id = 'studentCount';
+      countEl.className = 'text-sm font-medium text-muted mb-2';
+      if(list.parentNode) list.parentNode.insertBefore(countEl, list);
+    }
+
+    if(!students.length){
+      if(countEl) countEl.textContent = '0 students found';
+      list.classList.add('hidden'); empty.classList.remove('hidden');
+      const p=empty.querySelector('p');if(p)p.textContent='No students in this grade';return;
+    }
+
+    if(countEl) countEl.textContent = `${students.length} student${students.length !== 1 ? 's' : ''} found`;
+    empty.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
+    
+    for(const student of students){
+      const item=document.createElement('div');item.className='list-item';item.dataset.studentId=student.id;
+      const initials=student.name.split(' ').map(n=>n.trim()[0]).filter(c=>c).slice(0,2).join('').toUpperCase()||'?';
+      item.innerHTML = `
+        <div class="list-icon">${escapeHtml(initials)}</div>
+        <div class="list-details">
+          <h4>${escapeHtml(student.name)}</h4>
+          <p>${(student.subjects?.length||0)} subjects</p>
+        </div>
+        <button class="btn-edit-student-quick" data-student-id="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.name)}" aria-label="Edit ${escapeHtml(student.name)}">✏️</button>
+        <button class="btn-delete-student-quick" data-student-id="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.name)}" aria-label="Delete ${escapeHtml(student.name)}">🗑️</button>
+      `;
+      list.appendChild(item);
+    }
+
+    list.onmouseenter = (e) => {
+      if(window.innerWidth > 480) {
+        const item = e.target.closest('.list-item');
+        if(item) {
+          item.querySelector('.btn-edit-student-quick')?.style.setProperty('opacity', '1', 'important');
+          item.querySelector('.btn-delete-student-quick')?.style.setProperty('opacity', '1', 'important');
+        }
       }
-    });
-  }
-};
+    }, true;
 
-}catch(e){toast('Failed to load students','error');}finally{showLoading(false);}}
+    list.onmouseleave = (e) => {
+      if(window.innerWidth > 480) {
+        const item = e.target.closest('.list-item');
+        if(item) {
+          item.querySelector('.btn-edit-student-quick')?.style.setProperty('opacity', '0', 'important');
+          item.querySelector('.btn-delete-student-quick')?.style.setProperty('opacity', '0', 'important');
+        }
+      }
+    }, true;
+
+    list.onclick = (e) => {
+      const item = e.target.closest('.list-item');
+      if(item && !e.target.closest('.btn-delete-student-quick') && !e.target.closest('.btn-edit-student-quick')){
+        const studentId = item.dataset.studentId;
+        (async () => {
+          const students = await Store.getStudents(State.studentList.school, State.studentList.grade);
+          const student = students.find(s => s.id === studentId);
+          if(student){State.studentList.selectedStudent=student;renderStudentDetail(student);show('student-detail');}
+        })();
+      }
+      if(e.target.closest('.btn-edit-student-quick')){
+        e.stopPropagation();
+        const btn = e.target.closest('.btn-edit-student-quick');
+        editStudent(school, grade, btn.dataset.studentId, btn.dataset.studentName);
+      }
+      if(e.target.closest('.btn-delete-student-quick')){
+        e.stopPropagation();
+        const btn = e.target.closest('.btn-delete-student-quick');
+        confirmDialog('Delete "'+escapeHtml(btn.dataset.studentName)+'"? This cannot be undone.', async () => {
+          showLoading(true);
+          const result = await Store.deleteStudent(school, grade, btn.dataset.studentId);
+          showLoading(false);
+          if(result.ok){ toast('Student deleted ✓'); await renderStudentListView(); }
+          else { toast(result.err || 'Delete failed', 'error'); }
+        });
+      }
+    };
+  }catch(e){toast('Failed to load students','error');}finally{showLoading(false);}
+}
 
 function renderStudentDetail(student){
   const initials=student.name.split(' ').map(n=>n.trim()[0]).filter(c=>c).slice(0,2).join('').toUpperCase()||'?';
-  
   const detailAvatar = document.getElementById('detailAvatar');
   const detailName = document.getElementById('detailName');
   const detailMeta = document.getElementById('detailMeta');
@@ -1524,13 +1604,10 @@ function renderStudentDetail(student){
   if(detailAvatar) detailAvatar.textContent=initials;
   if(detailName) detailName.textContent=escapeHtml(student.name);
   if(detailMeta) detailMeta.textContent=escapeHtml(State.studentList.school)+' • '+escapeHtml(State.studentList.grade);
-  
   if(detailSubjects){
     if(student.subjects&&student.subjects.length>0){
       detailSubjects.innerHTML=student.subjects.map(subj=>'<span class="subject-tag">'+escapeHtml(subj)+'</span>').join('');
-    }else{
-      detailSubjects.innerHTML='<span class="text-muted">No subjects enrolled</span>';
-    }
+    }else{ detailSubjects.innerHTML='<span class="text-muted">No subjects enrolled</span>'; }
   }
 }
 
@@ -1546,91 +1623,55 @@ function renderReportTable(reportData,school,grade,subject){
   const schoolLabel = school === '__ALL__' ? 'All Schools' : escapeHtml(school);
   const gradeLabel = grade === '__ALL__' ? 'All Grades' : escapeHtml(grade);
   const subjectLabel = subject || 'All Subjects';
-  
   const reportSubtitle = document.getElementById('reportSubtitle');
   if(reportSubtitle) reportSubtitle.textContent=`${schoolLabel} • ${gradeLabel} • ${subjectLabel} • ${reportData.length} record(s)`;
-  
   const zipBtn = document.getElementById('btnDownloadZIP');
   if(zipBtn) zipBtn.disabled = !window.JSZip;
-  
   State.reports={school:school,grade:grade,subject:subject,data:reportData};
 }
 
 async function generateReportPDF(reportData,school,grade,subject){
-  // ✅ Validate jsPDF availability and constructor
-  if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF !== 'function') {
-    throw new Error('PDF library not loaded or invalid');
-  }
-  
+  if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF !== 'function') throw new Error('PDF library not loaded');
   const{jsPDF}=window.jspdf,doc=new jsPDF();
-  doc.setFillColor(99,102,241);
-  doc.rect(0,0,210,35,'F');
-  doc.setTextColor(255,255,255);
-  doc.setFontSize(18);
-  doc.setFont('helvetica','bold');
+  doc.setFillColor(99,102,241); doc.rect(0,0,210,35,'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(18); doc.setFont('helvetica','bold');
   doc.text('Pravin More Institute',105,18,null,null,'center');
-  doc.setFontSize(11);
-  doc.setFont('helvetica','normal');
-  doc.text('Attendance Report',105,26,null,null,'center');
-  doc.setTextColor(30,41,59);
-  doc.setFontSize(10);
+  doc.setFontSize(11); doc.setFont('helvetica','normal'); doc.text('Attendance Report',105,26,null,null,'center');
+  doc.setTextColor(30,41,59); doc.setFontSize(10);
   const schoolLabel = school === '__ALL__' ? 'All Schools' : escapeHtml(school);
   const gradeLabel = grade === '__ALL__' ? 'All Grades' : escapeHtml(grade);
   const subjectLabel = subject || 'All Subjects';
-  doc.text('School: '+schoolLabel,20,50);
-  doc.text('Grade: '+gradeLabel,20,58);
-  doc.text('Subject: '+subjectLabel,20,66);
-  doc.text('Generated: '+new Date().toLocaleDateString(),20,74);
-  doc.setFontSize(9);
-  doc.setFont('helvetica','bold');
-  doc.setFillColor(241,245,249);
-  doc.rect(20,82,170,10,'F');
-  doc.setTextColor(30,41,59);
-  doc.text('Student',22,89);
-  doc.text('Subject',75,89);
-  doc.text('Present/Total',130,89);
-  doc.text('%',175,89);
+  doc.text('School: '+schoolLabel,20,50); doc.text('Grade: '+gradeLabel,20,58);
+  doc.text('Subject: '+subjectLabel,20,66); doc.text('Generated: '+new Date().toLocaleDateString(),20,74);
+  doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setFillColor(241,245,249);
+  doc.rect(20,82,170,10,'F'); doc.setTextColor(30,41,59);
+  doc.text('Student',22,89); doc.text('Subject',75,89); doc.text('Present/Total',130,89); doc.text('%',175,89);
   let y=98;
   reportData.forEach((row,i)=>{
     if(y>265){doc.addPage();y=30;}
     if(i%2===0){doc.setFillColor(248,250,252);doc.rect(20,y-6,170,8,'F');}
-    doc.setFont('helvetica','normal');
-    doc.setFontSize(8.5);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
     doc.text(escapeHtml(row.studentName).substring(0,22),22,y);
-    doc.text(escapeHtml(row.subject),75,y);
-    doc.text(row.present+'/'+row.total,130,y);
-    doc.text(row.percent+'%',175,y);
-    doc.setFillColor(221,235,255);
-    doc.rect(165,y-4,25,5,'F');
-    doc.setFillColor(99,102,241);
-    doc.rect(165,y-4,(row.percent*0.25),5,'F');
-    y+=10;
+    doc.text(escapeHtml(row.subject),75,y); doc.text(row.present+'/'+row.total,130,y); doc.text(row.percent+'%',175,y);
+    doc.setFillColor(221,235,255); doc.rect(165,y-4,25,5,'F');
+    doc.setFillColor(99,102,241); doc.rect(165,y-4,(row.percent*0.25),5,'F'); y+=10;
   });
-  doc.setFontSize(7);
-  doc.setTextColor(150,150,150);
-
+  doc.setFontSize(7); doc.setTextColor(150,150,150);
   return doc.output('arraybuffer');
 }
 
 async function downloadReportZIP(){
   if(!State.reports.data||State.reports.data.length===0){toast('No data to download','warning');return;}
-  
-  // ✅ Validate all required libraries
   if(!window.JSZip){toast('ZIP library not loaded','error');return;}
   if(!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF !== 'function'){toast('PDF library not loaded','error');return;}
   if(typeof window.saveAs !== 'function'){toast('FileSaver library not loaded','error');return;}
   
   showLoading(true);toast('Preparing download...','success');
   try{
-    const zip=new JSZip();
-    const{school,grade,subject,data}=State.reports;
-    
-    const tree={};
+    const zip=new JSZip(); const{school,grade,subject,data}=State.reports; const tree={};
     data.forEach(row=>{
-      const sName=row.schoolName||school;
-      const gName=row.gradeName||grade;
-      if(!tree[sName])tree[sName]={};
-      if(!tree[sName][gName])tree[sName][gName]={};
+      const sName=row.schoolName||school, gName=row.gradeName||grade;
+      if(!tree[sName])tree[sName]={}; if(!tree[sName][gName])tree[sName][gName]={};
       if(!tree[sName][gName][row.studentName])tree[sName][gName][row.studentName]=[];
       tree[sName][gName][row.studentName].push(row);
     });
@@ -1639,125 +1680,70 @@ async function downloadReportZIP(){
     for(const[schoolName,grades] of Object.entries(tree)){
       const safeSchool=schoolName.replace(/[^a-z0-9]/gi,'_').substring(0,30);
       const schoolFolder=zip.folder(safeSchool);
-      
       for(const[gradeName,students] of Object.entries(grades)){
         const safeGrade=gradeName.replace(/[^a-z0-9]/gi,'_').substring(0,30);
         const gradeFolder=schoolFolder.folder(safeGrade);
-        
         for(const[studentName,rows] of Object.entries(students)){
           const{jsPDF}=window.jspdf,doc=new jsPDF();
-          
-          doc.setFillColor(99,102,241);
-          doc.rect(0,0,210,30,'F');
-          doc.setTextColor(255,255,255);
-          doc.setFontSize(16);
-          doc.setFont('helvetica','bold');
+          doc.setFillColor(99,102,241); doc.rect(0,0,210,30,'F');
+          doc.setTextColor(255,255,255); doc.setFontSize(16); doc.setFont('helvetica','bold');
           doc.text('Pravin More Institute',105,16,null,null,'center');
-          doc.setFontSize(12);
-          doc.text('Attendance Summary',105,24,null,null,'center');
-          
-          doc.setTextColor(30,41,59);
-          doc.setFontSize(10);
-          doc.setFont('helvetica','normal');
-          doc.text('Student: '+escapeHtml(studentName),20,45);
-          doc.text('School: '+escapeHtml(schoolName),20,53);
-          doc.text('Grade: '+escapeHtml(gradeName),20,61);
-          doc.text('Generated: '+new Date().toLocaleDateString(),20,69);
-          
-          doc.setFontSize(9);
-          doc.setFont('helvetica','bold');
-          doc.setFillColor(241,245,249);
-          doc.rect(20,80,170,10,'F');
-          doc.setTextColor(30,41,59);
-          doc.text('Subject',25,87);
-          doc.text('Present / Total',100,87);
-          doc.text('Attendance %',155,87);
-          
-          let y=95;
-          rows.forEach(row=>{
+          doc.setFontSize(12); doc.text('Attendance Summary',105,24,null,null,'center');
+          doc.setTextColor(30,41,59); doc.setFontSize(10); doc.setFont('helvetica','normal');
+          doc.text('Student: '+escapeHtml(studentName),20,45); doc.text('School: '+escapeHtml(schoolName),20,53);
+          doc.text('Grade: '+escapeHtml(gradeName),20,61); doc.text('Generated: '+new Date().toLocaleDateString(),20,69);
+          doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setFillColor(241,245,249);
+          doc.rect(20,80,170,10,'F'); doc.setTextColor(30,41,59);
+          doc.text('Subject',25,87); doc.text('Present / Total',100,87); doc.text('Attendance %',155,87);
+          let y=95; rows.forEach(row=>{
             if(y>255){doc.addPage();y=30;}
-            doc.setFont('helvetica','normal');
-            doc.setFontSize(9);
-            doc.text(escapeHtml(row.subject),25,y);
-            doc.text(row.present+' / '+row.total,100,y);
-            doc.text(row.percent+'%',155,y);
-            doc.setFillColor(221,235,255);
-            doc.rect(150,y-4,40,6,'F');
-            doc.setFillColor(99,102,241);
-            doc.rect(150,y-4,(row.percent*0.4),6,'F');
-            y+=12;
+            doc.setFont('helvetica','normal'); doc.setFontSize(9);
+            doc.text(escapeHtml(row.subject),25,y); doc.text(row.present+' / '+row.total,100,y); doc.text(row.percent+'%',155,y);
+            doc.setFillColor(221,235,255); doc.rect(150,y-4,40,6,'F');
+            doc.setFillColor(99,102,241); doc.rect(150,y-4,(row.percent*0.4),6,'F'); y+=12;
           });
-          
-          doc.setFontSize(7);
-          doc.setTextColor(150,150,150);
-          
+          doc.setFontSize(7); doc.setTextColor(150,150,150);
           const safeStudent=studentName.replace(/[^a-z0-9]/gi,'_').substring(0,25);
-          gradeFolder.file(safeStudent+'.pdf',doc.output('arraybuffer'));
-          totalFiles++;
+          gradeFolder.file(safeStudent+'.pdf',doc.output('arraybuffer')); totalFiles++;
         }
       }
     }
-    
     const content=await zip.generateAsync({type:'blob'});
     const filename='PMI_Attendance_Report_'+Store.today()+'.zip';
-    saveAs(content,filename);
-    toast('Downloaded '+totalFiles+' student PDFs ✓','success');
+    saveAs(content,filename); toast('Downloaded '+totalFiles+' student PDFs ✓','success');
   }catch(e){console.error('Export error:',e);toast('Export failed: '+e.message,'error');}finally{showLoading(false);}
 }
 
 function showPasswordDialog(onConfirm){
-  const dialog = document.getElementById('passwordDialog');
-  const pwdInput = document.getElementById('deletePassword');
+  const dialog = document.getElementById('passwordDialog'), pwdInput = document.getElementById('deletePassword');
   if(!dialog || !pwdInput) return;
-  
-  dialog.classList.remove('hidden');
-  pwdInput.value = '';
-  pwdInput.focus();
-  const handleConfirm = () => {
-    const pwd = pwdInput.value;
-    dialog.classList.add('hidden');
-    onConfirm(pwd);
-  };
-  const handleCancel = () => {
-    dialog.classList.add('hidden');
-  };
+  dialog.classList.remove('hidden'); pwdInput.value = ''; pwdInput.focus();
+  const handleConfirm = () => { const pwd = pwdInput.value; dialog.classList.add('hidden'); onConfirm(pwd); };
+  const handleCancel = () => { dialog.classList.add('hidden'); };
   document.getElementById('passwordConfirm')?.removeEventListener('click', handleConfirm);
   document.getElementById('passwordCancel')?.removeEventListener('click', handleCancel);
   document.getElementById('passwordConfirm')?.addEventListener('click', handleConfirm);
   document.getElementById('passwordCancel')?.addEventListener('click', handleCancel);
-  pwdInput.onkeydown = (e) => {
-    if(e.key === 'Enter') handleConfirm();
-  };
+  pwdInput.onkeydown = (e) => { if(e.key === 'Enter') handleConfirm(); };
 }
 
-// ===== Edit Student Function =====
 async function editStudent(school, grade, studentId, studentName) {
   showLoading(true);
   try {
     const students = await Store.getStudents(school, grade);
     const student = students.find(s => s.id === studentId);
+    if(!student) { toast('Student not found', 'error'); return; }
     
-    if(!student) {
-      toast('Student not found', 'error');
-      return;
-    }
-    
-    // Populate the add-student form with existing data
     const schoolSelect = document.getElementById('selectStudentSchool');
     if(schoolSelect) schoolSelect.value = school;
-    
     const grades = await Store.getGrades(school);
     const gradeSelect = document.getElementById('selectStudentGrade');
     if(gradeSelect){
-      gradeSelect.innerHTML = '<option value="">Select...</option>' + 
-        grades.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
-      gradeSelect.value = grade;
-      gradeSelect.disabled = false;
+      gradeSelect.innerHTML = '<option value="">Select...</option>' + grades.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
+      gradeSelect.value = grade; gradeSelect.disabled = false;
     }
-    
     const inputStudent = document.getElementById('inputStudent');
     if(inputStudent) inputStudent.value = student.name;
-    
     renderSubjectsCheckboxes();
     if(student.subjects && Array.isArray(student.subjects)) {
       student.subjects.forEach(subj => {
@@ -1765,339 +1751,209 @@ async function editStudent(school, grade, studentId, studentName) {
         if(checkbox) checkbox.checked = true;
       });
     }
-    
-    State.editMode = {
-      active: true,
-      school,
-      grade,
-      studentId,
-      originalName: student.name
-    };
-    
+    State.editMode = { active: true, school, grade, studentId, originalName: student.name };
     const saveBtn = document.getElementById('saveStudentBtn');
     if(saveBtn) saveBtn.textContent = 'Update Student';
     show('add-student');
-    
-  } catch(e) {
-    console.error('Edit student error:', e);
-    toast('Failed to load student data', 'error');
-  } finally {
-    showLoading(false);
-  }
+  } catch(e) { console.error('Edit student error:', e); toast('Failed to load student data', 'error'); } 
+  finally { showLoading(false); }
 }
 
-// ===== Excel Upload Handlers =====
 function setupExcelUpload() {
-  const uploadBtn = document.getElementById('btnUploadExcel');
-  const fileInput = document.getElementById('excelFileInput');
-  const clearBtn = document.getElementById('btnClearExcel');
-  const uploadSection = document.getElementById('excelUploadSection');
-  const statusEl = document.getElementById('excelStatus');
-  const badgeEl = document.getElementById('excelQueueBadge');
-  const indicator = document.getElementById('autoEnrollIndicator');
-  
+  const uploadBtn = document.getElementById('btnUploadExcel'), fileInput = document.getElementById('excelFileInput'),
+        clearBtn = document.getElementById('btnClearExcel'), uploadSection = document.getElementById('excelUploadSection'),
+        statusEl = document.getElementById('excelStatus'), badgeEl = document.getElementById('excelQueueBadge'),
+        indicator = document.getElementById('autoEnrollIndicator');
   if(!uploadBtn || !fileInput || !clearBtn || !uploadSection || !statusEl || !badgeEl || !indicator) return;
-  
   uploadBtn.onclick = () => fileInput.click();
-  
   fileInput.onchange = async (e) => {
-    const file = e.target.files?.[0];
-    if(!file) return;
-    
-    const school = document.getElementById('selectStudentSchool')?.value;
-    const grade = document.getElementById('selectStudentGrade')?.value;
-    
-    if(!school || !grade) {
-      toast('Select school and grade first', 'warning');
-      fileInput.value = '';
-      return;
-    }
-    
+    const file = e.target.files?.[0]; if(!file) return;
+    const school = document.getElementById('selectStudentSchool')?.value, grade = document.getElementById('selectStudentGrade')?.value;
+    if(!school || !grade) { toast('Select school and grade first', 'warning'); fileInput.value = ''; return; }
     try {
-      showLoading(true);
-      const count = await ExcelQueue.load(file, school, grade);
-      
-      uploadSection.classList.add('active');
-      clearBtn.classList.remove('hidden');
+      showLoading(true); const count = await ExcelQueue.load(file, school, grade);
+      uploadSection.classList.add('active'); clearBtn.classList.remove('hidden');
       statusEl.textContent = `Loaded ${count} student${count>1?'s':''} from Excel`;
-      badgeEl.textContent = `${count} pending`;
-      badgeEl.classList.remove('hidden');
-      State.autoEnrollMode = true;
-      indicator.classList.remove('hidden');
-      
-      // Load first student
-      loadNextFromQueue();
-      
-      toast(`Excel loaded: ${count} students queued`, 'success');
-    } catch(err) {
-      toast(err.message || 'Failed to parse Excel', 'error');
-      fileInput.value = '';
-    } finally {
-      showLoading(false);
-    }
+      badgeEl.textContent = `${count} pending`; badgeEl.classList.remove('hidden');
+      State.autoEnrollMode = true; indicator.classList.remove('hidden');
+      loadNextFromQueue(); toast(`Excel loaded: ${count} students queued`, 'success');
+    } catch(err) { toast(err.message || 'Failed to parse Excel', 'error'); fileInput.value = ''; } 
+    finally { showLoading(false); }
   };
-  
   clearBtn.onclick = () => {
-    ExcelQueue.clear();
-    State.autoEnrollMode = false;
-    uploadSection.classList.remove('active');
-    clearBtn.classList.add('hidden');
-    statusEl.textContent = 'Upload Excel with Name & Subject columns';
-    badgeEl.classList.add('hidden');
-    indicator.classList.add('hidden');
-    fileInput.value = '';
+    ExcelQueue.clear(); State.autoEnrollMode = false; uploadSection.classList.remove('active');
+    clearBtn.classList.add('hidden'); statusEl.textContent = 'Upload Excel with Name & Subject columns';
+    badgeEl.classList.add('hidden'); indicator.classList.add('hidden'); fileInput.value = '';
     toast('Excel upload cleared', 'success');
   };
 }
 
 function loadNextFromQueue() {
-  if(!ExcelQueue.hasNext()) {
-    toast('All students from Excel enrolled! ✓', 'success');
-    document.getElementById('btnClearExcel')?.click();
-    return;
-  }
-  
-  const next = ExcelQueue.next();
-  const inputStudent = document.getElementById('inputStudent');
+  if(!ExcelQueue.hasNext()) { toast('All students from Excel enrolled! ✓', 'success'); document.getElementById('btnClearExcel')?.click(); return; }
+  const next = ExcelQueue.next(); const inputStudent = document.getElementById('inputStudent');
   if(inputStudent) inputStudent.value = next.name;
-  
-  // Clear and select subjects
-  clearSubjects();
-  next.subjects.forEach(subj => {
+  clearSubjects(); next.subjects.forEach(subj => {
     const checkbox = document.querySelector(`#subjectsContainer input[value="${subj}"]`);
     if(checkbox) checkbox.checked = true;
   });
-  
-  // Update badge
-  const remaining = ExcelQueue.remaining();
-  const badgeEl = document.getElementById('excelQueueBadge');
+  const remaining = ExcelQueue.remaining(), badgeEl = document.getElementById('excelQueueBadge');
   if(badgeEl) badgeEl.textContent = `${remaining} pending`;
-  
   toast(`Loaded: ${escapeHtml(next.name)} • ${next.subjects.join(', ')}`, 'success');
 }
 
-// Event Handlers
+
 document.getElementById('btnAdd')?.addEventListener('click', ()=>{show('add-menu');});
 document.getElementById('btnStart')?.addEventListener('click', async()=>{await renderSchoolList();show('select-school');});
 document.getElementById('btnReports')?.addEventListener('click', async()=>{
-  await renderSchoolSelects(true);
-  State.reports={school:null,grade:null,subject:null,data:[]};
+  await renderSchoolSelects(true); State.reports={school:null,grade:null,subject:null,data:[]};
   const reportGrade = document.getElementById('reportGrade');
-  if(reportGrade){
-    reportGrade.innerHTML='<option value="__ALL__">📚 All Grades</option><option value="">Select school first</option>';
-    reportGrade.disabled=true;
-  }
-  document.getElementById('reportResults')?.classList.add('hidden');
-  document.getElementById('noReportData')?.classList.add('hidden');
+  if(reportGrade){ reportGrade.innerHTML='<option value="__ALL__">📚 All Grades</option><option value="">Select school first</option>'; reportGrade.disabled=true; }
+  document.getElementById('reportResults')?.classList.add('hidden'); document.getElementById('noReportData')?.classList.add('hidden');
   show('reports');
 });
-
 document.getElementById('btnDeleteData')?.addEventListener('click', () => {
   showPasswordDialog(async (password) => {
     const result = await Store.deleteAllAttendanceData(password);
-    if(result.ok){toast('Deleted '+result.count+' records','success');}
-    else{toast(result.err||'Delete failed','error');}
+    if(result.ok){toast('Deleted '+result.count+' records','success');} else{toast(result.err||'Delete failed','error');}
   });
 });
-
 document.getElementById('btnAddSchool')?.addEventListener('click', ()=>show('add-school'));
 document.getElementById('btnAddGrade')?.addEventListener('click', async()=>{await renderSchoolSelects();show('add-grade');});
 document.getElementById('btnAddStudent')?.addEventListener('click', async()=>{
-  await renderSchoolSelects();
-  renderSubjectsCheckboxes();
-  
-  
-  // Reset edit mode and auto-enroll
-  State.editMode = null;
-  State.autoEnrollMode = false;
+  await renderSchoolSelects(); renderSubjectsCheckboxes();
+  State.editMode = null; State.autoEnrollMode = false;
   const saveBtn = document.getElementById('saveStudentBtn');
   if(saveBtn) saveBtn.textContent = 'Enroll Student';
   document.getElementById('autoEnrollIndicator')?.classList.add('hidden');
-  
   show('add-student');
 });
-document.getElementById('btnStudentList')?.addEventListener('click', async()=>{await renderSchoolSelects();State.studentList={school:null,grade:null,selectedStudent:null};const filterGrade=document.getElementById('filterGrade');if(filterGrade){filterGrade.innerHTML='<option value="">Select school first</option>';filterGrade.disabled=true;}show('student-list');});
+document.getElementById('btnStudentList')?.addEventListener('click', async()=>{
+  await renderSchoolSelects();State.studentList={school:null,grade:null,selectedStudent:null};
+  const filterGrade=document.getElementById('filterGrade');
+  if(filterGrade){filterGrade.innerHTML='<option value="">Select school first</option>';filterGrade.disabled=true;}
+  show('student-list');
+});
 document.getElementById('cancelSchool')?.addEventListener('click', (e)=>{e.preventDefault();document.getElementById('formSchool')?.reset();show('dashboard');});
 document.getElementById('cancelGrade')?.addEventListener('click', (e)=>{e.preventDefault();document.getElementById('formGrade')?.reset();show('dashboard');});
 document.getElementById('cancelStudent')?.addEventListener('click', (e)=>{
-  e.preventDefault();
-  State.editMode = null;
-  State.autoEnrollMode = false;
+  e.preventDefault(); State.editMode = null; State.autoEnrollMode = false;
   const saveBtn = document.getElementById('saveStudentBtn');
   if(saveBtn) saveBtn.textContent = 'Enroll Student';
   document.getElementById('autoEnrollIndicator')?.classList.add('hidden');
   document.getElementById('formStudent')?.reset();
   const sel = document.getElementById('selectStudentGrade');
-  if(sel){
-    sel.innerHTML = '<option value="">Select school first</option>';
-    sel.disabled = true;
-  }
+  if(sel){ sel.innerHTML = '<option value="">Select school first</option>'; sel.disabled = true; }
   show('dashboard');
 });
-document.getElementById('formSchool')?.addEventListener('submit', async(e)=>{e.preventDefault();const btn=document.getElementById('saveSchoolBtn');if(btn){btn.classList.add('btn-loading');btn.disabled=true;}const r=await Store.addSchool(document.getElementById('inputSchool')?.value||'');if(r.ok){toast('School saved');document.getElementById('formSchool')?.reset();await renderSchoolSelects();}else toast(r.err||'Error','error');if(btn){btn.classList.remove('btn-loading');btn.disabled=false;}});
-document.getElementById('formGrade')?.addEventListener('submit', async(e)=>{e.preventDefault();const school=document.getElementById('selectGradeSchool')?.value,grade=document.getElementById('inputGrade')?.value;if(!school||!grade){toast('Fill all fields','error');return;}const btn=document.getElementById('saveGradeBtn');if(btn){btn.classList.add('btn-loading');btn.disabled=true;}const r=await Store.addGrade(school,grade);if(r.ok){toast('Grade saved');document.getElementById('formGrade')?.reset();}else toast(r.err||'Error','error');if(btn){btn.classList.remove('btn-loading');btn.disabled=false;}});
-document.getElementById('selectStudentSchool')?.addEventListener('change', async function(){
-  // Reset edit mode if school changes
-  if(State.editMode?.active) {
-    State.editMode = null;
-    const saveBtn = document.getElementById('saveStudentBtn');
-    if(saveBtn) saveBtn.textContent = 'Enroll Student';
-  }
-  const sel=document.getElementById('selectStudentGrade'),school=this.value;if(!school){if(sel){sel.innerHTML='<option value="">Select school first</option>';sel.disabled=true;}return;}if(sel){sel.disabled=true;sel.innerHTML='<option value="">Loading...</option>';}try{const grades=await Store.getGrades(school);if(!grades.length){if(sel){sel.innerHTML='<option value="">No grades</option>';sel.disabled=true;}return;}if(sel){sel.innerHTML='<option value="">Select...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join('');sel.disabled=false;}}catch(e){if(sel){sel.innerHTML='<option value="">Error loading</option>';}toast('Failed to load grades','error');}});
-document.getElementById('formStudent')?.addEventListener('submit', async(e)=>{
-  e.preventDefault();
-  const school = document.getElementById('selectStudentSchool')?.value;
-  const grade = document.getElementById('selectStudentGrade')?.value;
-  const name = document.getElementById('inputStudent')?.value;
-  const subjects = getSelectedSubjects();
-  
-  if(!school || !grade || !name) {
-    toast('Fill all fields', 'error');
-    return;
-  }
-  if(subjects.length === 0) {
-    toast('Select at least one subject', 'warning');
-    return;
-  }
-  
-  const btn = document.getElementById('saveStudentBtn');
+document.getElementById('formSchool')?.addEventListener('submit', async(e)=>{
+  e.preventDefault();const btn=document.getElementById('saveSchoolBtn');
   if(btn){btn.classList.add('btn-loading');btn.disabled=true;}
-  
-  let result;
-  
-  // Check if we're in edit mode
-  if(State.editMode?.active) {
-    // Update existing student
-    const { studentId, originalName } = State.editMode;
-    result = await Store.updateStudent(school, grade, studentId, name, subjects);
-    
-    if(result.ok) {
-      toast('Student updated ✓');
-      State.editMode = null;
-      const saveBtn = document.getElementById('saveStudentBtn');
-      if(saveBtn) saveBtn.textContent = 'Enroll Student';
-      document.getElementById('formStudent')?.reset();
-      const sel = document.getElementById('selectStudentGrade');
-      if(sel){
-        sel.innerHTML = '<option value="">Select school first</option>';
-        sel.disabled = true;
-      }
-      
-      if(State.screen === 'student-detail' || State.studentList?.school) {
-        await renderStudentListView();
-      }
-      show('dashboard');
-    } else {
-      toast(result.err || 'Update failed', 'error');
-    }
-    
-  } else {
-    // Create new student OR auto-enroll from queue
-    result = await Store.addStudent(school, grade, name, subjects);
-    
-    if(result.ok) {
-      toast('Student enrolled ✓');
-      
-      // If in auto-enroll mode, load next from queue
-      if(State.autoEnrollMode && ExcelQueue.hasNext()) {
-        setTimeout(() => {
-          loadNextFromQueue();
-        }, 300);
-      } else {
-        // Normal mode: clear form
-        const inputStudent = document.getElementById('inputStudent');
-        if(inputStudent) inputStudent.value = '';
-        clearSubjects();
-      }
-    } else {
-      toast(result.err || 'Enrollment failed', 'error');
-    }
-  }
-  
+  const r=await Store.addSchool(document.getElementById('inputSchool')?.value||'');
+  if(r.ok){toast('School saved');document.getElementById('formSchool')?.reset();await renderSchoolSelects();}
+  else toast(r.err||'Error','error');
   if(btn){btn.classList.remove('btn-loading');btn.disabled=false;}
 });
-document.getElementById('filterSchool')?.addEventListener('change', async function(){const school=this.value;State.studentList.school=school;const gradeSel=document.getElementById('filterGrade');if(!school){if(gradeSel){gradeSel.innerHTML='<option value="">Select school first</option>';gradeSel.disabled=true;}State.studentList.grade=null;renderStudentListView();return;}if(gradeSel){gradeSel.disabled=true;gradeSel.innerHTML='<option value="">Loading...</option>';}try{const grades=await Store.getGrades(school);if(!grades.length){if(gradeSel){gradeSel.innerHTML='<option value="">No grades</option>';gradeSel.disabled=true;}State.studentList.grade=null;renderStudentListView();return;}if(gradeSel){gradeSel.innerHTML='<option value="">Select a grade...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join('');gradeSel.disabled=false;}State.studentList.grade=null;renderStudentListView();}catch(e){if(gradeSel){gradeSel.innerHTML='<option value="">Error loading</option>';}toast('Failed to load grades','error');}});
+document.getElementById('formGrade')?.addEventListener('submit', async(e)=>{
+  e.preventDefault();const school=document.getElementById('selectGradeSchool')?.value,grade=document.getElementById('inputGrade')?.value;
+  if(!school||!grade){toast('Fill all fields','error');return;}
+  const btn=document.getElementById('saveGradeBtn');if(btn){btn.classList.add('btn-loading');btn.disabled=true;}
+  const r=await Store.addGrade(school,grade);if(r.ok){toast('Grade saved');document.getElementById('formGrade')?.reset();}
+  else toast(r.err||'Error','error');if(btn){btn.classList.remove('btn-loading');btn.disabled=false;}
+});
+document.getElementById('selectStudentSchool')?.addEventListener('change', async function(){
+  if(State.editMode?.active) { State.editMode = null; const saveBtn = document.getElementById('saveStudentBtn'); if(saveBtn) saveBtn.textContent = 'Enroll Student'; }
+  const sel=document.getElementById('selectStudentGrade'),school=this.value;
+  if(!school){if(sel){sel.innerHTML='<option value="">Select school first</option>';sel.disabled=true;}return;}
+  if(sel){sel.disabled=true;sel.innerHTML='<option value="">Loading...</option>';}
+  try{
+    const grades=await Store.getGrades(school);
+    if(!grades.length){if(sel){sel.innerHTML='<option value="">No grades</option>';sel.disabled=true;}return;}
+    if(sel){sel.innerHTML='<option value="">Select...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join('');sel.disabled=false;}
+  }catch(e){if(sel){sel.innerHTML='<option value="">Error loading</option>';}toast('Failed to load grades','error');}
+});
+document.getElementById('formStudent')?.addEventListener('submit', async(e)=>{
+  e.preventDefault();
+  const school = document.getElementById('selectStudentSchool')?.value, grade = document.getElementById('selectStudentGrade')?.value,
+        name = document.getElementById('inputStudent')?.value, subjects = getSelectedSubjects();
+  if(!school || !grade || !name) { toast('Fill all fields', 'error'); return; }
+  if(subjects.length === 0) { toast('Select at least one subject', 'warning'); return; }
+  const btn = document.getElementById('saveStudentBtn'); if(btn){btn.classList.add('btn-loading');btn.disabled=true;}
+  let result;
+  if(State.editMode?.active) {
+    const { studentId } = State.editMode; result = await Store.updateStudent(school, grade, studentId, name, subjects);
+    if(result.ok) {
+      toast('Student updated ✓'); State.editMode = null;
+      const saveBtn = document.getElementById('saveStudentBtn'); if(saveBtn) saveBtn.textContent = 'Enroll Student';
+      document.getElementById('formStudent')?.reset(); const sel = document.getElementById('selectStudentGrade');
+      if(sel){ sel.innerHTML = '<option value="">Select school first</option>'; sel.disabled = true; }
+      if(State.screen === 'student-detail' || State.studentList?.school) await renderStudentListView();
+      show('dashboard');
+    } else { toast(result.err || 'Update failed', 'error'); }
+  } else {
+    result = await Store.addStudent(school, grade, name, subjects);
+    if(result.ok) {
+      toast('Student enrolled ✓');
+      if(State.autoEnrollMode && ExcelQueue.hasNext()) { setTimeout(() => { loadNextFromQueue(); }, 300); }
+      else { const inputStudent = document.getElementById('inputStudent'); if(inputStudent) inputStudent.value = ''; clearSubjects(); }
+    } else { toast(result.err || 'Enrollment failed', 'error'); }
+  }
+  if(btn){btn.classList.remove('btn-loading');btn.disabled=false;}
+});
+document.getElementById('filterSchool')?.addEventListener('change', async function(){
+  const school=this.value;State.studentList.school=school;const gradeSel=document.getElementById('filterGrade');
+  if(!school){if(gradeSel){gradeSel.innerHTML='<option value="">Select school first</option>';gradeSel.disabled=true;}State.studentList.grade=null;renderStudentListView();return;}
+  if(gradeSel){gradeSel.disabled=true;gradeSel.innerHTML='<option value="">Loading...</option>';}
+  try{
+    const grades=await Store.getGrades(school);
+    if(!grades.length){if(gradeSel){gradeSel.innerHTML='<option value="">No grades</option>';gradeSel.disabled=true;}State.studentList.grade=null;renderStudentListView();return;}
+    if(gradeSel){gradeSel.innerHTML='<option value="">Select a grade...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join('');gradeSel.disabled=false;}
+    State.studentList.grade=null;renderStudentListView();
+  }catch(e){if(gradeSel){gradeSel.innerHTML='<option value="">Error loading</option>';}toast('Failed to load grades','error');}
+});
 document.getElementById('filterGrade')?.addEventListener('change', async function(){const grade=this.value;State.studentList.grade=grade;await renderStudentListView();});
-
 document.getElementById('reportSchool')?.addEventListener('change', async function(){
-  const school=this.value;
-  State.reports.school=school;
-  const gradeSel=document.getElementById('reportGrade');
+  const school=this.value; State.reports.school=school; const gradeSel=document.getElementById('reportGrade');
   if(!school || school === '__ALL__'){
-    if(gradeSel){
-      gradeSel.innerHTML = '<option value="__ALL__">📚 All Grades (All Schools)</option>';
-      gradeSel.value = '__ALL__';
-      gradeSel.disabled = false;
-    }
-    State.reports.grade = '__ALL__';
-    toast('All grades from all schools included','success');
-    return;
+    if(gradeSel){ gradeSel.innerHTML = '<option value="__ALL__">📚 All Grades (All Schools)</option>'; gradeSel.value = '__ALL__'; gradeSel.disabled = false; }
+    State.reports.grade = '__ALL__'; toast('All grades from all schools included','success'); return;
   }
-  if(gradeSel){
-    gradeSel.disabled=true;
-    gradeSel.innerHTML='<option value="">Loading...</option>';
-  }
+  if(gradeSel){ gradeSel.disabled=true; gradeSel.innerHTML='<option value="">Loading...</option>'; }
   try{
     const grades=await Store.getGrades(school);
     if(!grades.length){if(gradeSel){gradeSel.innerHTML='<option value="">No grades</option>';gradeSel.disabled=true;}return;}
-    if(gradeSel){
-      gradeSel.innerHTML='<option value="__ALL__">📚 All Grades</option><option value="">Select a grade...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join('');
-      gradeSel.disabled=false;
-    }
+    if(gradeSel){ gradeSel.innerHTML='<option value="__ALL__">📚 All Grades</option><option value="">Select a grade...</option>'+grades.map(g=>'<option value="'+escapeHtml(g.name)+'">'+escapeHtml(g.name)+'</option>').join(''); gradeSel.disabled=false; }
     State.reports.grade = null;
   }catch(e){if(gradeSel){gradeSel.innerHTML='<option value="">Error loading</option>';}toast('Failed to load grades','error');}
 });
-
 document.getElementById('btnGenerateReport')?.addEventListener('click', async()=>{
-  const school=document.getElementById('reportSchool')?.value,
-        grade=document.getElementById('reportGrade')?.value,
-        subject=document.getElementById('reportSubject')?.value||null;
+  const school=document.getElementById('reportSchool')?.value, grade=document.getElementById('reportGrade')?.value, subject=document.getElementById('reportSubject')?.value||null;
   if(!school || school === ''){toast('Select a school','warning');return;}
   if(school !== '__ALL__' && (!grade || grade === '')){toast('Select a grade','warning');return;}
-  showLoading(true);
-  State.reports={school:school,grade:grade,subject:subject,data:[]};
-  const result=await Store.getGradeReport(school,grade,subject);
-  showLoading(false);
-  if(result.ok && result.report && result.report.length>0){
-    renderReportTable(result.report,school,grade,subject);
-    toast('Found '+result.report.length+' records','success');
-  }else{
-    document.getElementById('reportResults')?.classList.add('hidden');
-    document.getElementById('noReportData')?.classList.remove('hidden');
-    toast(result.err||'No attendance data found','warning');
-  }
+  showLoading(true); State.reports={school:school,grade:grade,subject:subject,data:[]};
+  const result=await Store.getGradeReport(school,grade,subject); showLoading(false);
+  if(result.ok && result.report && result.report.length>0){ renderReportTable(result.report,school,grade,subject); toast('Found '+result.report.length+' records','success'); }
+  else{ document.getElementById('reportResults')?.classList.add('hidden'); document.getElementById('noReportData')?.classList.remove('hidden'); toast(result.err||'No attendance data found','warning'); }
 });
-
 document.getElementById('btnDownloadZIP')?.addEventListener('click', downloadReportZIP);
 document.getElementById('schoolList')?.addEventListener('click', async(e)=>{const item=e.target.closest('.list-item[data-school]');if(item){if(e.target.closest('.btn-delete-school'))return;State.session.school=item.dataset.school;await renderGradeList(item.dataset.school);show('select-grade');}});
 document.getElementById('gradeList')?.addEventListener('click', async(e)=>{const item=e.target.closest('.list-item[data-grade]');if(item){State.session.grade=item.dataset.grade;const selectedSchoolSub=document.getElementById('selectedSchoolSub');const selectedGradeSub=document.getElementById('selectedGradeSub');if(selectedSchoolSub)selectedSchoolSub.textContent=State.session.school;if(selectedGradeSub)selectedGradeSub.textContent='Grade: '+State.session.grade;renderSubjectDropdown();show('select-subject');}});
 document.getElementById('backToGrade')?.addEventListener('click', ()=>{State.session.grade=null;show('select-grade');});
 document.getElementById('startAttendanceWithSubject')?.addEventListener('click', async()=>{const subject=document.getElementById('selectAttendanceSubject')?.value;if(!subject){toast('Please select a subject','warning');return;}State.session.subject=subject;await startAttendanceWithSubject();});
-
 async function startAttendanceWithSubject(){
-  const{school,grade,subject}=State.session;
-  showLoading(true);
+  const{school,grade,subject}=State.session; showLoading(true);
   try{
-    const allStudents=await Store.getStudents(school,grade),
-          filteredStudents=allStudents.filter(s=>s.subjects&&Array.isArray(s.subjects)&&s.subjects.includes(subject));
+    const allStudents=await Store.getStudents(school,grade), filteredStudents=allStudents.filter(s=>s.subjects&&Array.isArray(s.subjects)&&s.subjects.includes(subject));
     State.session={school:school,grade:grade,subject:subject,students:filteredStudents,idx:0,results:[]};
     if(!filteredStudents.length){toast('No students found for '+escapeHtml(subject),'warning');makeReport();show('complete');return;}
-    toast('Found '+filteredStudents.length+' student(s) for '+escapeHtml(subject));
-    renderCard();
-    show('attendance');
+    toast('Found '+filteredStudents.length+' student(s) for '+escapeHtml(subject)); renderCard(); show('attendance');
   }catch(e){toast('Failed to load students','error');}finally{showLoading(false);}
 }
-
 async function mark(status){
-  const{students,idx,school,grade,subject}=State.session;
-  if(idx>=students.length){complete();return;}
-  const student=students[idx];
-  await Store.saveAttendanceRecord(school,grade,subject,student,status);
-  State.session.results.push({name:student.name,status:status});
-  State.session.idx++;
+  const{students,idx,school,grade,subject}=State.session; if(idx>=students.length){complete();return;}
+  const student=students[idx]; await Store.saveAttendanceRecord(school,grade,subject,student,status);
+  State.session.results.push({name:student.name,status:status}); State.session.idx++;
   setTimeout(()=>{if(State.session.idx>=students.length)complete();else renderCard();},140);
 }
-
 document.getElementById('btnPresent')?.addEventListener('click', ()=>mark('present'));
 document.getElementById('btnAbsent')?.addEventListener('click', ()=>mark('absent'));
 function complete(){makeReport();show('complete');}
@@ -2115,34 +1971,19 @@ document.onkeydown=(e)=>{
 document.querySelectorAll('[role="button"]').forEach(el=>{el.onkeydown=(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};});
 
 async function waitForLibraries(){
-  return new Promise((resolve, reject) => {
-    let attempts = 0;
-    const maxAttempts = 100; // 10 seconds max
-    
+  return new Promise((resolve) => {
+    let attempts = 0, maxAttempts = 30;
     const check = setInterval(() => {
       attempts++;
-      const libsReady = window.JSZip && 
-                       window.jspdf?.jsPDF && 
-                       typeof window.jspdf.jsPDF === 'function' &&
-                       typeof window.saveAs === 'function' && 
-                       window.XLSX;
-                       
-      if (libsReady) {
-        clearInterval(check);
-        State.libsReady = true;
-        const zipBtn = document.getElementById('btnDownloadZIP');
-        if(zipBtn) zipBtn.disabled = false;
-        console.log('✅ All libraries loaded');
-        resolve();
+      const jszipReady = window.JSZip, jspdfReady = window.jspdf?.jsPDF && typeof window.jspdf.jsPDF === 'function',
+            filesaverReady = typeof window.saveAs === 'function', xlsxReady = window.XLSX;
+      if (jszipReady && jspdfReady && filesaverReady && xlsxReady) {
+        clearInterval(check); State.libsReady = true;
+        const zipBtn = document.getElementById('btnDownloadZIP'); if(zipBtn) zipBtn.disabled = false;
+        console.log('✅ All libraries loaded'); resolve();
       } else if (attempts >= maxAttempts) {
-        clearInterval(check);
-        const missing = [];
-        if (!window.JSZip) missing.push('JSZip');
-        if (!window.jspdf?.jsPDF) missing.push('jsPDF');
-        if (typeof window.saveAs !== 'function') missing.push('FileSaver');
-        if (!window.XLSX) missing.push('SheetJS');
-        console.error('❌ Library load timeout. Missing:', missing);
-        reject(new Error('Failed to load libraries: ' + missing.join(', ')));
+        clearInterval(check); console.warn('⚠️ Library load timeout - proceeding');
+        State.libsReady = true; resolve();
       }
     }, 100);
   });
@@ -2150,28 +1991,14 @@ async function waitForLibraries(){
 
 (async()=>{
   try {
-    await waitForLibraries();
-    await renderSchoolSelects(true);
-	(async()=>{
-  try {
-    await waitForLibraries();
-    await renderSchoolSelects(true);
+    await waitForLibraries(); await renderSchoolSelects(true);
+    setupExcelUpload();
+
     
-    // ✅ Initialize one-time setup functions
-    setupExcelUpload();        // ← ADD THIS LINE
-    // initSubjectQuickSelect(); // ← Already added above as IIFE
-    
-    setTimeout(()=>toast('Ready to go'),500);
+    setTimeout(()=>toast('Ready to go ✓'), 300);
   } catch(err) {
     console.error('Initialization failed:', err);
-    toast('App failed to load. Check console & refresh.', 'error');
-  }
-})();
-    setTimeout(()=>toast('Ready to go'),500);
-  } catch(err) {
-    console.error('Initialization failed:', err);
-    toast('App failed to load. Check console & refresh.', 'error');
-    // Optionally show a retry button here
+    toast('App failed to load. Refresh to retry.', 'error');
   }
 })();
 </script>
